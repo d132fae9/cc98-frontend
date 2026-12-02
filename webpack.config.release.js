@@ -117,7 +117,7 @@ const config = (async () => ({
   plugins: [
     new HTMLWebpackPlugin({
       template: "Template.ejs",
-      filename: "static/index.html",
+      filename: "index.html",
       minify: minifyOptions,
       inject: false,
       templateParameters: {
@@ -126,7 +126,7 @@ const config = (async () => ({
       },
     }),
     // clean dist
-    new CleanWebpackPlugin(["dist/static/scripts", "dist/static/content", "dist/static/index.html", "dist/static/reset.html"]),
+    new CleanWebpackPlugin(["dist/static/scripts", "dist/static/content", "dist/index.html", "dist/reset.html"]),
     new CopyWebpackPlugin([
       { from: "node_modules/jquery/dist", to: "static/scripts/lib/jquery/" },
       { from: "node_modules/moment", to: "static/scripts/lib/moment/" },
@@ -161,7 +161,7 @@ const config = (async () => ({
       },
       {
         from: "reset.html",
-        to: "static/reset.html",
+        to: "reset.html",
       },
     ]),
     new ExtractTextPlugin("static/content/[name]-[chunkhash:8].css"),
