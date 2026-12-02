@@ -59,13 +59,13 @@ export default class BiliTextHandler extends Ubb.UbbTextHandler {
         if (isAv) {
             let av = content.split("bilibili.com/video/av")[1].split("?")[0].split("/")[0];
             let src = `https://player.bilibili.com/player.html?aid=${av}&page=${page}&autoplay=0&poster=1`;
-            return <iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="480" scrolling="no">
+            return <iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="360" scrolling="no">
             </iframe>
         }
         else if (isBV) {
             let BV = content.split("bilibili.com/video/")[1].split("?")[0].split("/")[0];
             let src = `https://player.bilibili.com/player.html?bvid=${BV}&page=${page}&autoplay=0&poster=1`;
-            return <iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="480" scrolling="no">
+            return <iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="360" scrolling="no">
             </iframe>
         }
         else {

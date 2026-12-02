@@ -83,7 +83,7 @@ export class BiliTagHandler extends Ubb.TextTagHandler {
 		} as any;
 
 		return <div>
-			<iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="480" scrolling="no">
+			<iframe {...props} src={src} allowfullscreen="allowfullscreen" style={style} width="640" height="360" scrolling="no">
 			</iframe>
 		</div >;
 	}
