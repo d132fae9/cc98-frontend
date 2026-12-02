@@ -329,9 +329,9 @@ class AllNewTopic extends React.Component<{ showCardUser: boolean, changeUserInf
                     </a>
                     {/* </span> */}
                     {this.props.showCardUser ? (
-                      <Icon type="eye-invisible" theme="outlined" onClick={() => { debugger; this.props.changeUserInfoVisible(false); Utility.setLocalStorage("showCardUser", false, 0) }} />
+                      <Icon type="eye-invisible" theme="outlined" onClick={() => { this.props.changeUserInfoVisible(false); Utility.setLocalStorage("showCardUser", false, 0) }} />
                     ) : (
-                      <Icon type="eye" theme="outlined" onClick={() => { debugger; this.props.changeUserInfoVisible(true); Utility.setLocalStorage("showCardUser", true, 0) }} />
+                      <Icon type="eye" theme="outlined" onClick={() => { this.props.changeUserInfoVisible(true); Utility.setLocalStorage("showCardUser", true, 0) }} />
                     )}
                   </div>
                   <div className="card-user-stats">

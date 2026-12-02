@@ -142,7 +142,7 @@ class LogOnExact extends React.Component<Props, LogOnState> {
             Utility.changeTheme(userInfo.theme);
             this.props.logOn();
             //跳转
-            debugger;
+            // debugger;
             setTimeout(() => {
                 if (this.props.history.length === 1) {
                     //  this.props.history.push('/');
