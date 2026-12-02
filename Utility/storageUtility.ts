@@ -113,14 +113,14 @@ export function getLocalStorage<T>(key: string): T {
         const obj = JSON.parse(v) as T;
 
         // 锁定用户检测退出登录
-        if (key === 'userInfo') {
-            const myInfo = obj as MyInfo;
-            if (myInfo.lockState === 1 || myInfo.lockState === 2) {
-                localStorage.clear()
-                window.location.href = 'https://www.cc98.org/logon'
-                return obj;
-            }
-        }
+        // if (key === 'userInfo') {
+        //     const myInfo = obj as MyInfo;
+        //     if (myInfo.lockState === 1 || myInfo.lockState === 2) {
+        //         localStorage.clear()
+        //         window.location.href = 'https://www.cc98.org/logon'
+        //         return obj;
+        //     }
+        // }
         return obj
     } else if (v.indexOf('str-') === 0) {
         return v.slice(4) as T;
