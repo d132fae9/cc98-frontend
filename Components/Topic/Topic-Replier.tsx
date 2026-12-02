@@ -1,6 +1,7 @@
 ﻿import * as React from "react";
 import { Link } from "react-router-dom";
 import { RouteComponent } from "../RouteComponent";
+import { isoTime2LocalTime } from '../../Utility/timeZoneUtility';
 import * as Utility from "../../Utility";
 import * as moment from "moment";
 interface Props {
@@ -486,7 +487,13 @@ export class Replier extends RouteComponent<
             威望 {this.props.userInfo.prestige}
           </div>
           <div className="userMessageOpt">
-            最后登录 {lastLogOn}
+            风评 {this.props.userInfo.popularity}
+          </div>
+          <div className="userMessageOpt">
+            注册 {isoTime2LocalTime(this.props.userInfo.registerTime, 0).replace(/\//g, '-')}
+          </div>
+          <div className="userMessageOpt">
+            活跃 {lastLogOn}
           </div>
         </div>
       );
