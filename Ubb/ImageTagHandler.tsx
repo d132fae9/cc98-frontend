@@ -23,9 +23,9 @@ export class ImageTagHandler extends Ubb.TextTagHandler {
     let { allowImage, allowExternalImage, allowToolbox } = context.options;
 
     //不允许外链图片
-    if (!allowExternalImage && !parse(imageUri).hostname.endsWith("cc98.org")) {
-      allowImage = false;
-    }
+    // if (!allowExternalImage && !parse(imageUri).hostname.endsWith("cc98.org")) {
+    //   allowImage = false;
+    // }
 
     // 不允许显示图像
     if (
