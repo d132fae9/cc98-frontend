@@ -293,4 +293,4 @@ dist/static/scripts
 dist/static/content
 dist/static/index.html
 dist/static/reset.html
-dist/static/config.production.json
+# dist/static/config.production.json
