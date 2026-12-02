@@ -1,7 +1,7 @@
 ﻿import * as React from "react";
 import * as Utility from "../../Utility";
 import { Link } from "react-router-dom";
-import { AdsComponent } from "../MainPage";
+// import { AdsComponent } from "../MainPage";
 import * as moment from "moment";
 import { NoticeMessage } from "../NoticeMessage";
 import { Modal, Select } from "antd";
@@ -240,9 +240,9 @@ export class TopicInfo extends React.Component<
             </div>
           </div>
         </div>
-        <div className="topicInfo-ads">
+        {/* <div className="topicInfo-ads">
           <AdsComponent />
-        </div>
+        </div> */}
         <NoticeMessage
           text="已将分享内容复制到剪贴板"
           id="copySuccess"

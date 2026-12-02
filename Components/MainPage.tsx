@@ -343,35 +343,35 @@ export class MainPageColumn {
 /**
  * 福利优惠组件
  */
-export class SpecialOfferComponent extends React.Component<{ data }, {}> {
-  convertSpecialOffer(item: MainPageColumn) {
-    return (
-      <div className="specialOfferRow">
-        <div className="specialOfferTitle">
-          <a href={item.url} target="_blank">
-            • {item.title}
-          </a>
-        </div>
-      </div>
-    );
-  }
+// export class SpecialOfferComponent extends React.Component<{ data }, {}> {
+//   convertSpecialOffer(item: MainPageColumn) {
+//     return (
+//       <div className="specialOfferRow">
+//         <div className="specialOfferTitle">
+//           <a href={item.url} target="_blank">
+//             • {item.title}
+//           </a>
+//         </div>
+//       </div>
+//     );
+//   }
 
-  render() {
-    return this.props.data && this.props.data.length > 0 ? (
-      <div className="specialOffer">
-        <div className="mainPageTitle2">
-          <div className="mainPageTitleRow">
-            <i className="fa fa-volume-up"></i>
-            <div className="mainPageTitleText">福利优惠</div>
-          </div>
-        </div>
-        <div className="specialOfferContent">
-          {this.props.data.map(this.convertSpecialOffer)}
-        </div>
-      </div>
-    ) : null;
-  }
-}
+//   render() {
+//     return this.props.data && this.props.data.length > 0 ? (
+//       <div className="specialOffer">
+//         <div className="mainPageTitle2">
+//           <div className="mainPageTitleRow">
+//             <i className="fa fa-volume-up"></i>
+//             <div className="mainPageTitleText">福利优惠</div>
+//           </div>
+//         </div>
+//         <div className="specialOfferContent">
+//           {this.props.data.map(this.convertSpecialOffer)}
+//         </div>
+//       </div>
+//     ) : null;
+//   }
+// }
 
 /**
  * 推荐功能组件
@@ -448,146 +448,146 @@ export class RecommendedFunctionComponent extends React.Component<
  * 首页广告组件
  * 每20s切换一条
  */
-export class AdsComponent extends React.Component<
-  {},
-  { ads: MainPageColumn[]; index: number }
-> {
-  private timer: any;
+// export class AdsComponent extends React.Component<
+//   {},
+//   { ads: MainPageColumn[]; index: number }
+// > {
+//   private timer: any;
 
-  constructor(props) {
-    super(props);
-    let data = Utility.getStorage("mainAds");
-    if (!data) {
-      data = new Array<MainPageColumn>();
-    }
-    this.state = {
-      ads: data,
-      index: 0,
-    };
-    this.changeIndex = this.changeIndex.bind(this);
-    this.handleMouseEnter = this.handleMouseEnter.bind(this);
-    this.convertButton = this.convertButton.bind(this);
-  }
+//   constructor(props) {
+//     super(props);
+//     let data = Utility.getStorage("mainAds");
+//     if (!data) {
+//       data = new Array<MainPageColumn>();
+//     }
+//     this.state = {
+//       ads: data,
+//       index: 0,
+//     };
+//     this.changeIndex = this.changeIndex.bind(this);
+//     this.handleMouseEnter = this.handleMouseEnter.bind(this);
+//     this.convertButton = this.convertButton.bind(this);
+//   }
 
-  async getAds() {
-    let ads: MainPageColumn[] = Utility.getStorage("mainAds-v2");
-    if (ads) {
-      return ads;
-    } else {
-      ads = new Array<MainPageColumn>();
-      const token = await Utility.getToken();
-      let myHeaders = new Headers();
-      myHeaders.append('Authorization', token);
-      myHeaders.append('Content-Type', 'application/json');
-      const response = await Utility.cc98Fetch("/config/global/advertisement", {
-        method: 'GET',
-        headers: myHeaders,
-      });
-      const data = await response.json();
-      for (let i = 0; i < data.length; i++) {
-        ads[i] = new MainPageColumn(
-          data[i].imageUrl,
-          data[i].title,
-          data[i].url,
-          data[i].content
-        );
-      }
-      Utility.setStorage("mainAds-v2", ads);
-      return ads;
-    }
-  }
+//   async getAds() {
+//     let ads: MainPageColumn[] = Utility.getStorage("mainAds-v2");
+//     if (ads) {
+//       return ads;
+//     } else {
+//       ads = new Array<MainPageColumn>();
+//       const token = await Utility.getToken();
+//       let myHeaders = new Headers();
+//       myHeaders.append('Authorization', token);
+//       myHeaders.append('Content-Type', 'application/json');
+//       const response = await Utility.cc98Fetch("/config/global/advertisement", {
+//         method: 'GET',
+//         headers: myHeaders,
+//       });
+//       const data = await response.json();
+//       for (let i = 0; i < data.length; i++) {
+//         ads[i] = new MainPageColumn(
+//           data[i].imageUrl,
+//           data[i].title,
+//           data[i].url,
+//           data[i].content
+//         );
+//       }
+//       Utility.setStorage("mainAds-v2", ads);
+//       return ads;
+//     }
+//   }
 
-  async componentWillMount() {
-    const x = await this.getAds();
-    const length = x.length;
-    this.setState({
-      ads: x,
-      index: Math.floor(Math.random() * length),
-    });
-  }
+//   async componentWillMount() {
+//     const x = await this.getAds();
+//     const length = x.length;
+//     this.setState({
+//       ads: x,
+//       index: Math.floor(Math.random() * length),
+//     });
+//   }
 
-  //设定定时器 每20s调用一次changeIndex()
-  componentDidMount() {
-    this.timer = setInterval(() => {
-      this.changeIndex(this.state.index);
-    }, 20000);
-  }
+//   //设定定时器 每20s调用一次changeIndex()
+//   componentDidMount() {
+//     this.timer = setInterval(() => {
+//       this.changeIndex(this.state.index);
+//     }, 20000);
+//   }
 
-  //当组件从页面上移除时移除定时器
-  componentWillUnmount() {
-    clearInterval(this.timer);
-  }
+//   //当组件从页面上移除时移除定时器
+//   componentWillUnmount() {
+//     clearInterval(this.timer);
+//   }
 
-  //根据当前广告角标返回下一角标
-  changeIndex(index) {
-    let total = this.state.ads.length;
-    let nextIndex = index + 1;
-    if (nextIndex >= total) nextIndex = 0;
-    this.setState({
-      index: nextIndex,
-    });
-  }
+//   //根据当前广告角标返回下一角标
+//   changeIndex(index) {
+//     let total = this.state.ads.length;
+//     let nextIndex = index + 1;
+//     if (nextIndex >= total) nextIndex = 0;
+//     this.setState({
+//       index: nextIndex,
+//     });
+//   }
 
-  //绑定鼠标进入事件
-  handleMouseEnter(index) {
-    this.setState({
-      index: index,
-    });
-  }
+//   //绑定鼠标进入事件
+//   handleMouseEnter(index) {
+//     this.setState({
+//       index: index,
+//     });
+//   }
 
-  convertButton(value: number, index: number, array: number[]) {
-    let className: string = value ? "adButtonSelected" : "adButton";
-    return (
-      <div
-        key={index}
-        className={className}
-        onMouseEnter={() => {
-          this.handleMouseEnter(index);
-        }}
-      ></div>
-    );
-  }
+//   convertButton(value: number, index: number, array: number[]) {
+//     let className: string = value ? "adButtonSelected" : "adButton";
+//     return (
+//       <div
+//         key={index}
+//         className={className}
+//         onMouseEnter={() => {
+//           this.handleMouseEnter(index);
+//         }}
+//       ></div>
+//     );
+//   }
 
-  render() {
-    let ads = this.state.ads;
-    let index = this.state.index;
+//   render() {
+//     let ads = this.state.ads;
+//     let index = this.state.index;
 
-    let length = ads.length;
-    let styles = new Array(length);
-    styles.fill(0); //将数组元素全部填充为0
-    styles[index] = 1; //选中下标的内容对应的数组元素值为1
-    let buttons = styles.map(this.convertButton);
+//     let length = ads.length;
+//     let styles = new Array(length);
+//     styles.fill(0); //将数组元素全部填充为0
+//     styles[index] = 1; //选中下标的内容对应的数组元素值为1
+//     let buttons = styles.map(this.convertButton);
 
-    let url = ads.length ? ads[index].url : "";
-    let imageUrl = ads.length ? ads[index].imageUrl : "";
+//     let url = ads.length ? ads[index].url : "";
+//     let imageUrl = ads.length ? ads[index].imageUrl : "";
 
-    return (
-      <div
-        style={{ position: "relative", width: "18.75rem", height: "6.25rem", marginBottom: "1rem" }}
-      >
-        <div>
-          <a href={url} target="_blank">
-            <img
-              src={imageUrl}
-              style={{ width: "18.75rem", height: "6.25rem" }}
-            />
-          </a>
-        </div>
-        <div
-          className="adButtons"
-          style={{
-            position: "absolute",
-            left: "50%",
-            marginLeft: "-8rem",
-            bottom: "0.25rem",
-          }}
-        >
-          {buttons}
-        </div>
-      </div>
-    );
-  }
-}
+//     return (
+//       <div
+//         style={{ position: "relative", width: "18.75rem", height: "6.25rem", marginBottom: "1rem" }}
+//       >
+//         <div>
+//           <a href={url} target="_blank">
+//             <img
+//               src={imageUrl}
+//               style={{ width: "18.75rem", height: "6.25rem" }}
+//             />
+//           </a>
+//         </div>
+//         <div
+//           className="adButtons"
+//           style={{
+//             position: "absolute",
+//             left: "50%",
+//             marginLeft: "-8rem",
+//             bottom: "0.25rem",
+//           }}
+//         >
+//           {buttons}
+//         </div>
+//       </div>
+//     );
+//   }
+// }
 
 /**
  * 论坛统计组件
@@ -899,11 +899,11 @@ export class MainPage extends React.Component<{}, { data }> {
         <div className="rightPart">
           <RecommendedFunctionComponent data={data.recommendationFunction} />
           {/*<SchoolNewsComponent data={data.schoolNews} />*/}
-          <AdsComponent />
+          {/* <AdsComponent /> */}
           <SchoolSuggestionBox />
-          {Utility.getMyInfo() ?
+          {/* {Utility.getMyInfo() ?
             <SpecialOfferComponent data={data.specialOffer} /> :
-            null}
+            null} */}
           <MainPageCountComponent data={count} />
           <QRCode title="CC98小程序" src="/static/images/xiaochengxu.png" />
           <QRCode title="98淘书小程序" src="/static/images/taoshu.jpg" />

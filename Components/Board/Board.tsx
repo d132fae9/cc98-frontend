@@ -17,7 +17,7 @@ import {
   UnauthorizedBoard,
   ServerError
 } from "../Status";
-import { AdsComponent } from "../MainPage";
+// import { AdsComponent } from "../MainPage";
 import { isLogOn } from "../../Utility";
 import * as moment from "moment";
 import Modal from "antd/es/modal";
@@ -834,7 +834,7 @@ export class ListButtonAndAds extends React.Component<{ boardInfo; adsUrl }> {
         {sendInfo}
         <div style={{ height: "6.25rem" }}>
           {" "}
-          <AdsComponent />
+          {/* <AdsComponent /> */}
         </div>
       </div>
     );

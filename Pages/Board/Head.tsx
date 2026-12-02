@@ -3,7 +3,7 @@ import * as Utility from "../../Utility";
 import { Link } from "react-router-dom";
 import { IBoard } from "@cc98/api";
 import { Button } from "antd";
-import { AdsComponent } from "../../Components/MainPage";
+// import { AdsComponent } from "../../Components/MainPage";
 import BigPaper from "./Announcement";
 
 interface Props {
@@ -76,7 +76,7 @@ export default class extends React.Component<Props, State> {
           ) : (
             tip
           )}
-          <AdsComponent />
+          {/* <AdsComponent /> */}
         </div>
       </div>
     );
