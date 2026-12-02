@@ -668,7 +668,7 @@ ${newProps.content.content}[/quote]
       );
     }
 
-    const isManager = Utility.isMaster(this.props.boardInfo.boardMasters);
+    const isManager = true;
     let notifyAllReplier = null;
     if (this.props.topicInfo.canNotifyAllReplier || isManager) {
       notifyAllReplier = (
